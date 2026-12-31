@@ -18,6 +18,7 @@ export default function Account() {
   const { user, signOut } = useAuth();
   return (
     <Screen title="Account" scroll>
+      <Button plain label="Back to feed" onPress={() => router.canGoBack() ? router.back() : router.replace('/')} />
       {user === undefined ? (
         <ActivityIndicator style={{ marginTop: 32 }} color={t.accent} />
       ) : user ? (

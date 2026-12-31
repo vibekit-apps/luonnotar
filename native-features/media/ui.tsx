@@ -27,6 +27,8 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useFocusEffect } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
 import * as SecureStore from 'expo-secure-store';
+import { useEvent } from 'expo';
+import { useVideoPlayer, VideoView } from 'expo-video';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Linking, Platform, Pressable, Text, View } from 'react-native';
 import { Button, Card, Empty, Field, Skeleton, balance, font, tap, txt } from '@/components/ui';
@@ -576,4 +578,23 @@ export function Media() {
       <MediaList />
     </View>
   );
+}
+
+/** The timeline uses the same upload and range-streaming service as the media library. */
+export async function uploadPostVideo(asset: ImagePicker.ImagePickerAsset, session: number) {
+  if (asset.fileSize && asset.fileSize > MAX_BYTES) throw new Error(words.tooLarge);
+  return sendFile<{ id: string }>('/api/media/file', asset, {
+    'X-VK-As': 'person', 'X-VK-Name': encodeURIComponent(asset.fileName || 'Video'),
+  }, { session });
+}
+
+export function FeedVideo({ src }: { src: string }) {
+  const t = useTheme();
+  const player = useVideoPlayer({ uri: fileUrl(src) }, (video) => { video.play(); });
+  const { status, error } = useEvent(player, 'statusChange', { status: player.status, error: undefined });
+  useFocusEffect(useCallback(() => () => { try { player.pause(); } catch { /* Released on unmount. */ } }, [player]));
+  return <View>
+    <VideoView player={player} nativeControls contentFit="contain" style={{ width: '100%', aspectRatio: 16 / 10, backgroundColor: t.bg, borderRadius: 12 }} />
+    {status === 'error' && <Text style={[txt.small, { color: t.danger }]} accessibilityRole="alert">{error?.message || words.noPlay}</Text>}
+  </View>;
 }

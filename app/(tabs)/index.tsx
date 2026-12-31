@@ -1,107 +1,72 @@
-// The first tab. A working example of the one pattern every screen uses:
-// load from this app's server with api() and show errors in words. While the
-// server wakes, the app's frame covers the screen on its own (app/_layout.tsx).
-// Replace it with the real app.
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useCallback, useEffect, useState } from 'react';
-import { FlatList, Pressable, Text, View } from 'react-native';
-import { Badge, Divider, Empty, Field, Hero, Row, Screen, Skeleton, gradient, tap, txt } from '@/components/ui';
+import { useRouter } from 'expo-router';
+import { useRef, useState } from 'react';
+import { FlatList, Text, View } from 'react-native';
+import { Badge, Button, Card, Empty, Screen, txt } from '@/components/ui';
+import { Chip, Gate, Glyph, Header, Intro, LoadState, Notice, openLink, useSpace, type IconName, type Post } from '@/components/Social';
 import { api } from '@/lib/api';
 import { useTheme } from '@/lib/theme';
+import { FeedVideo } from '@/native-features/media/ui';
 
-type Item = { id: string; text: string; createdAt: string; when?: string };
+const intro = <Intro kicker="Your timeline" heading="One feed for your spaces" text="Keep posts, reels, and video links in one place." icon="layers-outline" />;
+const icons: Record<string, IconName> = { YouTube: 'logo-youtube', TikTok: 'logo-tiktok', Instagram: 'logo-instagram', Discord: 'logo-discord', Roblox: 'game-controller-outline' };
+export default function HomeFeed() {
+  return <Gate title="Home Feed" home intro={intro}>{(session) => <Timeline session={session} />}</Gate>;
+}
 
-// Shown while the list is empty, so the screen shows how a full list looks.
-const SAMPLE: Item[] = [
-  ['Morning run by the river', 'Today'],
-  ['Book the table for Friday', 'Tomorrow'],
-  ['Call the studio back', 'This week'],
-].map(([text, when], i) => ({ id: `sample-${i}`, text, createdAt: '', when: `Sample · ${when}` }));
-
-export default function Home() {
+function Timeline({ session }: { session: number }) {
   const t = useTheme();
-  const [items, setItems] = useState<Item[] | null>(null);
-  const [draft, setDraft] = useState('');
-  const [error, setError] = useState('');
-
-  const load = useCallback(async () => {
-    setError('');
+  const router = useRouter();
+  const { space, error, refresh } = useSpace(session);
+  const [filter, setFilter] = useState<'All' | 'Videos' | 'Posts'>('All');
+  const [playing, setPlaying] = useState<{ id: string; src: string } | null>(null);
+  const [loading, setLoading] = useState('');
+  const [problem, setProblem] = useState('');
+  const attempt = useRef(0);
+  const isVideo = (post: Post) => !!post.videoId || ['YouTube', 'TikTok', 'Instagram'].includes(post.link?.platform || '');
+  const rows = space?.posts.filter((post) => filter === 'All' || isVideo(post) === (filter === 'Videos')) || [];
+  const play = async (post: Post) => {
+    const n = ++attempt.current;
+    setProblem('');
+    setPlaying(null);
+    if (playing?.id === post.id) { setLoading(''); return; }
+    setLoading(post.id);
     try {
-      setItems(await api<Item[]>('GET', '/api/items'));
-    } catch (e) {
-      setError((e as Error).message);
-    }
-  }, []);
-
-  useEffect(() => { load(); }, [load]);
-
-  const add = async () => {
-    const text = draft.trim();
-    if (!text) { if (items) setError('Type something first.'); return; }
-    setError('');
-    try {
-      const item = await api<Item>('POST', '/api/items', { text });
-      setItems((prev) => [item, ...(prev || [])]);
-      setDraft('');
-      tap('success');
-    } catch (e) {
-      setError((e as Error).message);
-      tap('error');
-    }
+      const { src } = await api<{ src: string }>('GET', `/api/media/play?id=${encodeURIComponent(post.videoId)}`, undefined, undefined, { session });
+      if (n === attempt.current) setPlaying({ id: post.id, src });
+    } catch (e) { if (n === attempt.current) setProblem((e as Error).message); }
+    finally { if (n === attempt.current) setLoading(''); }
   };
-
-  const sample = items !== null && !items.length;
-  const rows = sample ? SAMPLE : items || [];
-  const tints = [t.accent, t.info, t.ok, t.accent2];
-  const today = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
-
-  return (
-    <Screen title="My App" eyebrow={today}>
-      <FlatList
-        data={rows}
-        keyExtractor={(i) => i.id}
-        showsVerticalScrollIndicator={false}
-        keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ paddingBottom: 24 }}
-        ItemSeparatorComponent={() => <Divider tiles />}
-        ListHeaderComponent={
-          <>
-            <Hero
-              eyebrow="On your list"
-              value={items === null ? '–' : rows.length}
-              note={items === null ? 'Loading your list…' : sample ? 'Samples until you add your own.' : rows.length === 1 ? 'item' : 'items'}
-            />
-            <View style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-end' }}>
-              <View style={{ flex: 1 }}>
-                <Field label="New item" value={draft} onChangeText={setDraft} onSubmitEditing={add} placeholder="Add an item" returnKeyType="done" />
-              </View>
-              <Pressable
-                onPress={add}
-                accessibilityRole="button"
-                accessibilityLabel="Add"
-                style={[gradient(t), { borderRadius: 16, height: 52, width: 52, marginBottom: 12, justifyContent: 'center', alignItems: 'center' }]}
-              >
-                <Ionicons name="add" size={26} color={t.onAccent} />
-              </Pressable>
-            </View>
-            {!!error && items !== null && <Text style={[txt.small, { color: t.danger, marginBottom: 8 }]}>{error}</Text>}
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8, marginBottom: 4 }}>
-              <Text style={[txt.head, { color: t.text }]}>Your list</Text>
-              {sample && <Badge label="Sample" />}
-            </View>
-            {items === null && (error ? <Empty title="Could not load your list" text={error} action="Try again" onAction={load} /> : <Skeleton />)}
-          </>
-        }
-        renderItem={({ item, index }) => (
-          <Row
-            index={index}
-            tile={[...item.text.trim()][0]}
-            tint={tints[index % tints.length]}
-            label={item.text}
-            detail={item.when ?? new Date(item.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
-          />
-        )}
-      />
-    </Screen>
-  );
+  return <Screen>
+    <FlatList data={rows} keyExtractor={(row) => row.id} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 24 }}
+      ListHeaderComponent={<>
+        <Header title="Home Feed" home />{intro}
+        <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap', marginBottom: 16 }}>
+          {(['All', 'Videos', 'Posts'] as const).map((label) => <Chip key={label} label={label} active={label === filter} onPress={() => { setFilter(label); setPlaying(null); attempt.current++; setLoading(''); }} />)}
+        </View>
+        {space && !!error && <><Notice text={error} /><Button plain label="Try again" onPress={refresh} /></>}
+        <Notice text={problem} />
+      </>}
+      ListEmptyComponent={!space ? <LoadState error={error} retry={refresh} /> : <Card><Empty title={filter === 'All' ? 'Your feed starts here' : `No ${filter.toLowerCase()} yet`} text="Write a post, upload a short video, or save a link from a space you follow." action="Create post" onAction={() => router.navigate('/create')} /></Card>}
+      renderItem={({ item }) => <Card>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 11 }}>
+          <Glyph name={item.videoId ? 'play-outline' : item.link ? icons[item.link.platform] || 'link-outline' : 'document-text-outline'} />
+          <View style={{ flex: 1 }}>
+            <Text style={[txt.label, { color: t.text }]} numberOfLines={1}>{item.channel ? `# ${item.channel}` : item.link?.platform || 'Your post'}</Text>
+            <Text style={[txt.small, { color: t.muted }]}>{new Date(item.at).toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric' })}</Text>
+          </View>
+          <Badge label={item.videoId ? 'Clip' : item.link ? 'Link' : 'Post'} />
+        </View>
+        {!!item.text && <Text selectable style={[txt.body, { color: t.text, marginBottom: 8 }]}>{item.text}</Text>}
+        {!!item.videoId && <>
+          {playing?.id === item.id && <FeedVideo src={playing.src} />}
+          <Button plain loading={loading === item.id} label={playing?.id === item.id ? 'Close video' : 'Play video'} onPress={() => play(item)} />
+        </>}
+        {!!item.link && <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+          <Ionicons name="open-outline" size={18} color={t.accent} />
+          <Button plain label={`Open on ${item.link.platform}`} onPress={() => openLink(item.link!.url, setProblem)} />
+        </View>}
+      </Card>}
+    />
+  </Screen>;
 }

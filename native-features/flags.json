@@ -5,10 +5,10 @@
   "coins": { "on": false, "about": "In-app coins: a daily gift and a shop" },
   "live-data": { "on": false, "about": "Reads outside APIs through the server" },
   "ai": { "on": false, "about": "An AI helper or AI characters that talk; reads photos" },
-  "chat": { "on": false, "about": "Chat rooms for signed-in people" },
+  "chat": { "on": true, "about": "Chat rooms for signed-in people" },
   "team": { "on": false, "about": "Roles, member list and approval for the owner" },
   "booking": { "on": false, "about": "People book a time; the owner confirms it on the web" },
-  "media": { "on": false, "about": "Play uploaded or linked audio and video" },
+  "media": { "on": true, "about": "Play uploaded or linked audio and video" },
   "charts": { "on": false, "about": "Line, bar, ring and month charts of the app's numbers" },
   "export": { "on": false, "about": "Lists out as a spreadsheet or PDF, rows in from a file" },
   "calendar": { "on": false, "about": "A month, week and day of the app's own dated things" }

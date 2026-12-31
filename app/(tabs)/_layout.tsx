@@ -22,21 +22,22 @@ export default function TabsLayout() {
   const inset = useSafeAreaInsets();
   const side = Math.max(0, (width - 600) / 2);
   return (
-    <Tabs
+    <Tabs backBehavior="history"
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: t.accent,
         tabBarInactiveTintColor: t.muted,
         tabBarStyle: { backgroundColor: t.bg, borderTopColor: t.border, paddingHorizontal: Math.max(side, inset.left, inset.right) },
         tabBarLabelPosition: 'below-icon',
-        tabBarItemStyle: { maxWidth: 200 },
-        tabBarLabelStyle: { fontFamily: font.semi, fontSize: width >= 768 ? 13 : 11, lineHeight: width >= 768 ? 16 : 14, flexShrink: 0 },
+        tabBarItemStyle: { maxWidth: 200, minHeight: 48 },
+        tabBarLabelStyle: { fontFamily: font.semi, fontSize: width >= 768 ? 13 : 10, lineHeight: width >= 768 ? 16 : 13, flexShrink: 0 },
         tabBarIconStyle: { height: 24 }, // leaves the label its full line under the icon
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Home', tabBarIcon: icon('home-outline') }} />
-      <Tabs.Screen name="settings" options={{ title: 'Settings', tabBarIcon: icon('settings-outline') }} />
-      <Tabs.Screen name="account" options={{ title: 'Account', tabBarIcon: icon('person-outline') }} />
+      <Tabs.Screen name="index" options={{ title: 'Home Feed', tabBarIcon: icon('albums-outline') }} />
+      <Tabs.Screen name="communities" options={{ title: 'Communities', tabBarIcon: icon('chatbubbles-outline') }} />
+      <Tabs.Screen name="roblox" options={{ title: 'Roblox Links', tabBarIcon: icon('game-controller-outline') }} />
+      <Tabs.Screen name="create" options={{ title: 'Create Post', tabBarIcon: icon('add-circle-outline') }} />
     </Tabs>
   );
 }

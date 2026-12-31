@@ -1,8 +1,4 @@
-// chat: signed-in people post short messages into a room; everyone let in reads
-// them; the owner can hide one. A room is any id the app picks: 'main' for one
-// chat for everybody, or one per item or per topic. Every room is public: anyone
-// who opens the app reads any room, anyone signed in writes in any, and a room's
-// name hides nothing. So private talk (a team's, an order's) does not go in one.
+// Luonnotar uses the chat service for per-account private channels.
 //
 //   GET  /api/chat/list?room=<id>[&after=<cursor> | &from=<cursor>]
 //        -> { room, signedIn, owner, messages: [{ id, name, text, at, mine, hidden? }], hidden: [id], gone?: [id], cursor }
@@ -70,11 +66,6 @@ function userFor(req) {
   return null;
 }
 
-/** True when this request is the app's owner. Never throws: a doubt is "no". */
-function isOwner(ctx, req) {
-  try { return !!(ctx.owner && typeof ctx.owner.isOwner === 'function' && ctx.owner.isOwner(req)); } catch { return false; }
-}
-
 /**
  * (userId) => are this account's words left out, for everyone, the owner too? Yes while the owner
  * blocks it (they are back when it is let in again), and once it is deleted. It asks the starter's
@@ -137,9 +128,12 @@ function saved(messages, id) {
 }
 
 /** A room id from a query or a body: trimmed, 1..MAX_ROOM characters, or '' when it is not one. */
-function roomOf(value) {
-  const room = typeof value === 'string' ? value.trim() : '';
-  return room && room.length <= MAX_ROOM ? room : '';
+function roomOf(value, user, store) {
+  if (!user) throw guard.fail(401, 'Sign in to open your channels');
+  if (typeof value !== 'string' || !/^[a-z0-9-]{1,80}$/.test(value) || value.length + user.id.length + 1 > MAX_ROOM) return '';
+  const state = store.read(`social-${user.id}`, { channels: [] }, { strict: true });
+  if (!state.channels.some((channel) => channel.id === value)) throw guard.fail(404, 'Channel not found');
+  return `${user.id}:${value}`;
 }
 
 /** What a reader gets: no user id, no email. `mine` lets the app put the reader's own on the right. */
@@ -179,12 +173,12 @@ function routes(ctx) {
   return {
     'GET /api/chat/list': guard.answer(json, (req, res) => {
       const query = new URL(req.url, 'http://x').searchParams;
-      const room = roomOf(query.get('room'));
+      const user = userFor(req);
+      const room = roomOf(query.get('room'), user, store);
       if (!room) throw guard.fail(400, 'Say which room');
       const after = CURSOR.test(query.get('after') || '') ? query.get('after') : '';
       const from = CURSOR.test(query.get('from') || '') ? query.get('from') : '';
-      const user = userFor(req);
-      const owner = isOwner(ctx, req);
+      const owner = false; // Private channels, not a shared moderation queue.
       const tag = `${tagOf(room)}-`;
       const inRoom = idsOf(messages).filter((id) => id.startsWith(tag));
       const out = leftOut(ctx);
@@ -215,7 +209,7 @@ function routes(ctx) {
       const user = userFor(req);
       if (!user || !user.id) throw guard.fail(401, 'Sign in to chat');
       guard.limit(`send|u|${user.id}`, 20, 60 * 1000);
-      const room = roomOf(body.room);
+      const room = roomOf(body.room, user, store);
       if (!room) throw guard.fail(400, 'Say which room');
       const text = typeof body.text === 'string' ? body.text.trim() : '';
       if (!text) throw guard.fail(400, 'Write something first');
@@ -243,7 +237,7 @@ function routes(ctx) {
       const body = await guard.readSmall(req, 1024);
       const id = typeof body.id === 'string' ? body.id : '';
       const message = ID.test(id) ? messages.read(id) : null;
-      if (!message || typeof message !== 'object') throw guard.fail(404, 'That message is gone');
+      if (!message || typeof message !== 'object' || message.room.includes(':')) throw guard.fail(404, 'That message is gone');
       const hidden = body.hidden !== false;
       // Only the marker is written or removed; the message file stays as it was.
       if (hidden) hiddenOnes.write(id, {}); else hiddenOnes.remove(id);

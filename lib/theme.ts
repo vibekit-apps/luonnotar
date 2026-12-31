@@ -8,7 +8,7 @@ import { useColorScheme } from 'react-native';
 
 // 'auto' follows the phone's own light or dark setting. Set 'light' or 'dark'
 // when the idea, or the user, calls for one look on every phone.
-export const LOOK: 'auto' | 'light' | 'dark' = 'auto';
+export const LOOK = 'dark' as 'auto' | 'light' | 'dark';
 
 export const light = {
   bg: '#f6f5f1',
@@ -26,18 +26,18 @@ export const light = {
 };
 
 export const dark: typeof light = {
-  bg: '#0b0b0d',
-  card: '#151518',
-  raise: '#1f1f24',
-  text: '#f6f5f2',
-  muted: '#9d9ca6',
-  border: '#29292f',
-  accent: '#ff7a59',
-  accent2: '#ffbd6b',
-  onAccent: '#190d08',
-  info: '#7aa7ff',
-  ok: '#3ecf8e',
-  danger: '#ff6b6b',
+  bg: '#0f172a',
+  card: '#162238',
+  raise: '#1c2d46',
+  text: '#e2e8f0',
+  muted: '#a5b7ce',
+  border: '#2d415d',
+  accent: '#38bdf8',
+  accent2: '#7dd3fc',
+  onAccent: '#0f172a',
+  info: '#7dd3fc',
+  ok: '#6ee7b7',
+  danger: '#fda4af',
 };
 
 export type Theme = typeof light;

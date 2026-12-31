@@ -21,7 +21,7 @@ export default function RootLayout() {
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <StatusBar style={(waking && LOOK !== 'light') || t === dark ? 'light' : 'dark'} />
-      {ready && <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg } }} />}
+      {ready && <Stack screenOptions={{ headerShown: false, title: 'Luonnotar', contentStyle: { backgroundColor: t.bg } }} />}
       {waking && <WakingScreen state={waking} />}
     </View>
   );

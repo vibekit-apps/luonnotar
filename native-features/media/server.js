@@ -116,7 +116,7 @@ const titles = (ctx) => guard.records(ctx.store, 'media', 'titles');
 const query = (req, name) => new URL(req.url, 'http://localhost').searchParams.get(name) || '';
 
 /** The owner, as VibeKit confirmed them, calling from this app's own web pages. */
-const isOwner = (ctx, req) => ctx.owner.isOwner(req) && ctx.owner.sameOrigin(req);
+const isOwner = () => false; // Luonnotar keeps uploaded clips private to the account that posts them.
 
 /** Who a request comes from: `account-<hash>`, else `device-<hash>`, else null. */
 function person(ctx, req) {
@@ -197,6 +197,12 @@ const valid = (r, name) => !!r && r.id === name && KINDS.has(r.kind) && typeof r
 
 /** May this request see this item? The owner's are everyone's; the rest are their adder's, and the owner's to see. */
 const canSee = (record, me, all) => all || record.by === 'owner' || (!!me && record.by === me);
+const ticketKey = crypto.randomBytes(32);
+const ticketFor = (file, until) => crypto.createHmac('sha256', ticketKey).update(`${file}:${until}`).digest('hex');
+function videoFor(ctx, req, id) {
+  const item = UUID.test(id) ? items(ctx).read(id) : null;
+  return valid(item, id) && item.file && item.kind === 'video' && item.by === person(ctx, req) ? item : null;
+}
 
 /** An item as the app gets it: never who added it, only whether that is the asker. */
 const shown = (record, me, all) => ({
@@ -377,14 +383,21 @@ function mineToChange(ctx, req, id) {
 }
 
 /** Send a saved file, whole or the one range asked for. Ends the response itself. */
-async function serve(req, res) {
+async function serve(ctx, req, res) {
   const m = FILE.exec(query(req, 'id'));
+  const record = m && items(ctx).read(m[1]);
+  if (!record || record.file !== m[0]) throw guard.fail(404, GONE);
+  const until = query(req, 'until');
+  const ticket = query(req, 'ticket');
+  const ticketOk = /^\d{13}$/.test(until) && +until > Date.now() && /^[a-f0-9]{64}$/.test(ticket)
+    && crypto.timingSafeEqual(Buffer.from(ticket, 'hex'), Buffer.from(ticketFor(m[0], until), 'hex'));
+  if (!ticketOk && !canSee(record, person(ctx, req), isOwner(ctx, req))) throw guard.fail(404, GONE);
   const file = m && SENT_AS.has(m[2]) ? path.join(DIR, m[0]) : '';
   const st = file ? await fs.promises.stat(file).catch(() => null) : null;
   if (!st || !st.isFile()) throw guard.fail(404, GONE);
   // A browser keeps its copy but asks before each use ("no-cache"), so a deleted file
   // is gone for everyone at once. A saved file never changes: its id is its tag.
-  const cache = { 'Cache-Control': 'no-cache', ETag: `"${m[0]}"` };
+  const cache = { 'Cache-Control': 'private, no-store', ETag: `"${m[0]}"` };
   const has = String(req.headers['if-none-match'] || '').split(',').map((tag) => tag.trim().replace(/^W\//, ''));
   if (has.includes(cache.ETag)) {
     res.writeHead(304, cache);
@@ -416,7 +429,7 @@ async function serve(req, res) {
 
 function routes(ctx) {
   const { json } = ctx;
-  const send = guard.answer(json, serve);
+  const send = guard.answer(json, (req, res) => serve(ctx, req, res));
   const answerItem = (req, record) => shown(record, person(ctx, req), isOwner(ctx, req));
   return {
     'POST /api/media/file': guard.answer(json, async (req, res) => {
@@ -429,6 +442,12 @@ function routes(ctx) {
     }),
     'GET /api/media/file': send,
     'HEAD /api/media/file': send,
+    'GET /api/media/play': guard.answer(json, (req, res) => {
+      const record = videoFor(ctx, req, query(req, 'id'));
+      if (!record) throw guard.fail(404, GONE);
+      const until = Date.now() + 2 * 60 * 60 * 1000;
+      json(res, { src: `/api/media/file?id=${record.file}&until=${until}&ticket=${ticketFor(record.file, until)}` }, 200, guard.PRIVATE);
+    }),
     'POST /api/media/link': guard.answer(json, async (req, res) => {
       json(res, answerItem(req, await addLink(ctx, req)), 201, guard.PRIVATE);
     }),
@@ -469,4 +488,4 @@ function routes(ctx) {
   };
 }
 
-module.exports = { routes };
+module.exports = { routes, videoFor };

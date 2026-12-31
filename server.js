@@ -54,17 +54,7 @@ const routes = {
   ...require('./native-features/loader').routes({ json, readBody, ownerOnly, store, owner }),
   'GET /health': (req, res) => json(res, { status: 'ok', uptime: process.uptime(), release: currentRelease() }),
 
-  // Example data, open to anyone. Replace with your app's own. What belongs to
-  // one person (money, health, notes) is keyed by auth.userFor(req).id, with a
-  // 401 when nobody is signed in: never a list anyone can read, like this one.
-  'GET /api/items': (req, res) => json(res, store.read('items')),
-  'POST /api/items': async (req, res) => {
-    const { text } = await readBody(req);
-    if (!text || !String(text).trim()) return json(res, { error: 'Write something first' }, 400);
-    const item = { id: crypto.randomUUID(), text: String(text).trim().slice(0, 500), createdAt: new Date().toISOString() };
-    store.write('items', [item, ...store.read('items')]);
-    json(res, item, 201);
-  },
+  ...require('./lib/social').routes({ json, readBody, store, auth, media: require('./native-features/flags.json').media.on ? require('./native-features/media/server') : null }),
 
   // Accounts (lib/auth.js). The app keeps the returned token (lib/api.ts).
   'POST /api/auth/signup': async (req, res) => {
@@ -460,7 +450,7 @@ http.createServer((req, res) => {
     return store.runReadOnly(() => handle(req, res));
   }
   return handle(req, res);
-}).listen(PORT, () => console.log(`Listening on port ${PORT}`));
+}).listen(PORT, '0.0.0.0', () => console.log(`Listening on port ${PORT}`));
 
 async function handle(req, res) {
   let pathname = req.url || '/';

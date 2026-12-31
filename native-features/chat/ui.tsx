@@ -189,8 +189,7 @@ function Room({ room, who, session }: { room: string; who: string | undefined; s
     } catch (e) {
       // Refused because this person signed in or out: they are gone, nothing to say.
       if (!shown.current || n !== reads.current || sessionEnded(e)) return;
-      // 404 is the server saying the flag is off: no chat, and not an error.
-      if (e instanceof ApiError && e.status === 404) setOff(true);
+      if (e instanceof ApiError && e.status === 404 && (e as Error).message === 'Not found') setOff(true);
       else setError((e as Error).message);
     }
   };
