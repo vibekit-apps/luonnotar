@@ -1,0 +1,19 @@
+{
+  "Nothing to show yet": "لا يوجد ما يُعرض بعد",
+  "Nothing recorded": "لا يوجد تسجيل",
+  "Week of {date}": "أسبوع {date}",
+  "Value {n}": "القيمة {n}",
+  "Total": "المجموع",
+  "Total: {amount}": "المجموع: {amount}",
+  "Other": "أخرى",
+  "Target {amount}": "الهدف {amount}",
+  "{value} of {target}": "{value} من {target}",
+  "Days: {n}": "الأيام: {n}",
+  "Done": "تم",
+  "Not done": "لم يتم",
+  "Chart": "رسم بياني",
+  "Previous month": "الشهر السابق",
+  "Next month": "الشهر التالي",
+  "Use the arrow keys to read the values": "استخدم مفاتيح الأسهم لقراءة القيم",
+  "{title}. Lowest {low}, highest {high}.": "{title}. الأدنى {low}، الأعلى {high}."
+}

@@ -1,0 +1,19 @@
+{
+  "Nothing to show yet": "אין עדיין מה להציג",
+  "Nothing recorded": "לא נרשם דבר",
+  "Week of {date}": "השבוע של {date}",
+  "Value {n}": "ערך {n}",
+  "Total": "סך הכול",
+  "Total: {amount}": "סך הכול: {amount}",
+  "Other": "אחר",
+  "Target {amount}": "יעד {amount}",
+  "{value} of {target}": "{value} מתוך {target}",
+  "Days: {n}": "ימים: {n}",
+  "Done": "בוצע",
+  "Not done": "לא בוצע",
+  "Chart": "תרשים",
+  "Previous month": "החודש הקודם",
+  "Next month": "החודש הבא",
+  "Use the arrow keys to read the values": "אפשר לקרוא את הערכים בעזרת מקשי החיצים",
+  "{title}. Lowest {low}, highest {high}.": "{title}. הנמוך ביותר {low}, הגבוה ביותר {high}."
+}

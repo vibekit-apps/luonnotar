@@ -1,0 +1,19 @@
+{
+  "Nothing to show yet": "Todavía no hay nada que mostrar",
+  "Nothing recorded": "Sin registro",
+  "Week of {date}": "Semana del {date}",
+  "Value {n}": "Valor {n}",
+  "Total": "Total",
+  "Total: {amount}": "Total: {amount}",
+  "Other": "Otros",
+  "Target {amount}": "Objetivo {amount}",
+  "{value} of {target}": "{value} de {target}",
+  "Days: {n}": "Días: {n}",
+  "Done": "Hecho",
+  "Not done": "Sin hacer",
+  "Chart": "Gráfico",
+  "Previous month": "Mes anterior",
+  "Next month": "Mes siguiente",
+  "Use the arrow keys to read the values": "Usa las flechas del teclado para leer los valores",
+  "{title}. Lowest {low}, highest {high}.": "{title}. Mínimo {low}, máximo {high}."
+}

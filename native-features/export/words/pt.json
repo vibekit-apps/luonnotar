@@ -1,0 +1,62 @@
+{
+  "Save or share": "Salvar ou compartilhar",
+  "Spreadsheet": "Planilha",
+  "PDF": "PDF",
+  "Close": "Fechar",
+  "Cancel": "Cancelar",
+  "Choose": "Escolher",
+  "Leave out": "Não usar",
+  "Left out": "Sem uso",
+  "Columns in the file": "Colunas do arquivo",
+  "Downloading {name}": "Baixando {name}",
+  "There is nothing to export yet.": "Ainda não há nada para exportar.",
+  "Sharing could not be opened. Try again.": "Não foi possível abrir o compartilhamento. Tente de novo.",
+  "It could not be checked that you are still signed in. Try again in a moment.": "Não foi possível verificar se você ainda está com a sessão iniciada. Tente de novo em instantes.",
+  "Another file is still being saved. Finish that one, then try again.": "Outro arquivo ainda está sendo salvo. Conclua esse primeiro e tente de novo.",
+  "Files cannot be shared from this phone.": "Este celular não permite compartilhar arquivos.",
+  "This preview cannot save files. Open the app in its own tab and try again.": "Esta prévia não pode salvar arquivos. Abra o app em uma aba própria e tente de novo.",
+  "The file could not be saved. Make some space on this device, then try again.": "Não foi possível salvar o arquivo. Libere espaço neste aparelho e tente de novo.",
+  "A PDF holds up to {most} rows. Use the spreadsheet for a longer list.": "Um PDF comporta até {most} linhas. Para uma lista maior, use a planilha.",
+  "The PDF could not be made. Try again, or use the spreadsheet.": "Não foi possível criar o PDF. Tente de novo ou use a planilha.",
+  "This is an Excel or Numbers file. Save or export it as CSV, then choose that file.": "Este é um arquivo do Excel ou do Numbers. Salve ou exporte como CSV e escolha esse arquivo.",
+  "This file is too big. The most is 5 MB.": "Este arquivo é grande demais. O máximo é 5 MB.",
+  "This file has more than {most} rows. Split it into smaller files.": "Este arquivo tem mais de {most} linhas. Divida em arquivos menores.",
+  "This file has too many columns. Keep only the ones you need, then choose it again.": "Este arquivo tem colunas demais. Deixe só as necessárias e escolha o arquivo de novo.",
+  "There are no rows under the headings.": "Não há linhas abaixo dos títulos.",
+  "This file could not be read. Choose a CSV file.": "Não foi possível ler este arquivo. Escolha um arquivo CSV.",
+  "It has more values than headings": "Ela tem mais valores do que títulos",
+  "{column} is empty": "Falta {column}",
+  "{column} is not a number": "{column} não é um número",
+  "{column} is not a date": "{column} não é uma data",
+  "Add from a spreadsheet": "Adicionar de uma planilha",
+  "{n} rows added.": {
+    "one": "{n} linha adicionada.",
+    "other": "{n} linhas adicionadas."
+  },
+  "The file could not be opened. Try again.": "Não foi possível abrir o arquivo. Tente de novo.",
+  "Takes a CSV file. Excel, Numbers and Google Sheets can save one.": "Use um arquivo CSV. O Excel, o Numbers e o Planilhas Google salvam nesse formato.",
+  "That did not work. Check what was added, then try again.": "Não funcionou. Veja o que foi adicionado e tente de novo.",
+  "{n} rows ready to add": {
+    "one": "{n} linha pronta para adicionar",
+    "other": "{n} linhas prontas para adicionar"
+  },
+  "{n} rows cannot be added": {
+    "one": "{n} linha não pode ser adicionada",
+    "other": "{n} linhas não podem ser adicionadas"
+  },
+  "Choose which column of the file is {column}.": "Escolha qual coluna do arquivo é {column}.",
+  "More than one column could be {column}. Check that the right one is chosen.": "Mais de uma coluna pode ser {column}. Confira se a certa está escolhida.",
+  "Row {row}: {why}": "Linha {row}: {why}",
+  "{n} more rows with problems": {
+    "one": "Mais {n} linha com problema",
+    "other": "Mais {n} linhas com problemas"
+  },
+  "And {n} more rows": {
+    "one": "E mais {n} linha",
+    "other": "E mais {n} linhas"
+  },
+  "Add {n} rows": {
+    "one": "Adicionar {n} linha",
+    "other": "Adicionar {n} linhas"
+  }
+}

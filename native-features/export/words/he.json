@@ -1,0 +1,68 @@
+{
+  "Save or share": "שמירה או שיתוף",
+  "Spreadsheet": "גיליון",
+  "PDF": "PDF",
+  "Close": "סגירה",
+  "Cancel": "ביטול",
+  "Choose": "בחירה",
+  "Leave out": "לא להשתמש",
+  "Left out": "לא בשימוש",
+  "Columns in the file": "העמודות בקובץ",
+  "Downloading {name}": "מתבצעת הורדה: {name}",
+  "There is nothing to export yet.": "עדיין אין מה לייצא.",
+  "Sharing could not be opened. Try again.": "לא ניתן היה לפתוח את השיתוף. אפשר לנסות שוב.",
+  "It could not be checked that you are still signed in. Try again in a moment.": "לא ניתן היה לבדוק אם החיבור לחשבון עדיין פעיל. אפשר לנסות שוב בעוד רגע.",
+  "Another file is still being saved. Finish that one, then try again.": "קובץ אחר עדיין נשמר. אפשר לסיים איתו ואז לנסות שוב.",
+  "Files cannot be shared from this phone.": "אי אפשר לשתף קבצים מהטלפון הזה.",
+  "This preview cannot save files. Open the app in its own tab and try again.": "התצוגה המקדימה הזאת לא יכולה לשמור קבצים. אפשר לפתוח את האפליקציה בכרטיסייה נפרדת ולנסות שוב.",
+  "The file could not be saved. Make some space on this device, then try again.": "לא ניתן היה לשמור את הקובץ. אפשר לפנות מקום במכשיר ולנסות שוב.",
+  "A PDF holds up to {most} rows. Use the spreadsheet for a longer list.": "קובץ PDF מכיל עד {most} שורות. לרשימה ארוכה יותר מתאים הגיליון.",
+  "The PDF could not be made. Try again, or use the spreadsheet.": "לא ניתן היה ליצור את ה-PDF. אפשר לנסות שוב או להשתמש בגיליון.",
+  "This is an Excel or Numbers file. Save or export it as CSV, then choose that file.": "זה קובץ Excel או Numbers. צריך לשמור או לייצא אותו כ-CSV ואז לבחור בקובץ החדש.",
+  "This file is too big. The most is 5 MB.": "הקובץ גדול מדי. הגודל המרבי הוא 5 MB.",
+  "This file has more than {most} rows. Split it into smaller files.": "בקובץ יש יותר מ-{most} שורות. צריך לחלק אותו לקבצים קטנים יותר.",
+  "This file has too many columns. Keep only the ones you need, then choose it again.": "בקובץ יש יותר מדי עמודות. צריך להשאיר רק את הנחוצות ולבחור בו שוב.",
+  "There are no rows under the headings.": "אין שורות מתחת לכותרות.",
+  "This file could not be read. Choose a CSV file.": "לא ניתן היה לקרוא את הקובץ. צריך לבחור קובץ CSV.",
+  "It has more values than headings": "יש בה יותר ערכים מכותרות",
+  "{column} is empty": "{column}: אין ערך",
+  "{column} is not a number": "{column}: זה לא מספר",
+  "{column} is not a date": "{column}: זה לא תאריך",
+  "Add from a spreadsheet": "הוספה מגיליון",
+  "{n} rows added.": {
+    "one": "נוספה שורה אחת.",
+    "two": "נוספו שתי שורות.",
+    "other": "נוספו {n} שורות."
+  },
+  "The file could not be opened. Try again.": "לא ניתן היה לפתוח את הקובץ. אפשר לנסות שוב.",
+  "Takes a CSV file. Excel, Numbers and Google Sheets can save one.": "מתאים לקובץ CSV. אפשר לשמור כזה ב-Excel, ב-Numbers וב-Google Sheets.",
+  "That did not work. Check what was added, then try again.": "זה לא הצליח. כדאי לבדוק מה נוסף ואז לנסות שוב.",
+  "{n} rows ready to add": {
+    "one": "שורה אחת מוכנה להוספה",
+    "two": "שתי שורות מוכנות להוספה",
+    "other": "{n} שורות מוכנות להוספה"
+  },
+  "{n} rows cannot be added": {
+    "one": "אי אפשר להוסיף שורה אחת",
+    "two": "אי אפשר להוסיף שתי שורות",
+    "other": "אי אפשר להוסיף {n} שורות"
+  },
+  "Choose which column of the file is {column}.": "צריך לבחור איזו עמודה בקובץ היא {column}.",
+  "More than one column could be {column}. Check that the right one is chosen.": "יותר מעמודה אחת יכולה להיות {column}. כדאי לבדוק שנבחרה העמודה הנכונה.",
+  "Row {row}: {why}": "שורה {row}: {why}",
+  "{n} more rows with problems": {
+    "one": "עוד שורה אחת עם בעיה",
+    "two": "עוד שתי שורות עם בעיות",
+    "other": "עוד {n} שורות עם בעיות"
+  },
+  "And {n} more rows": {
+    "one": "ועוד שורה אחת",
+    "two": "ועוד שתי שורות",
+    "other": "ועוד {n} שורות"
+  },
+  "Add {n} rows": {
+    "one": "הוספת שורה אחת",
+    "two": "הוספת שתי שורות",
+    "other": "הוספת {n} שורות"
+  }
+}

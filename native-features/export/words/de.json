@@ -1,0 +1,62 @@
+{
+  "Save or share": "Sichern oder teilen",
+  "Spreadsheet": "Tabelle",
+  "PDF": "PDF",
+  "Close": "Schließen",
+  "Cancel": "Abbrechen",
+  "Choose": "Auswählen",
+  "Leave out": "Weglassen",
+  "Left out": "Weggelassen",
+  "Columns in the file": "Spalten in der Datei",
+  "Downloading {name}": "{name} wird geladen",
+  "There is nothing to export yet.": "Es gibt noch nichts zu exportieren.",
+  "Sharing could not be opened. Try again.": "Das Teilen konnte nicht geöffnet werden. Versuchen Sie es noch einmal.",
+  "It could not be checked that you are still signed in. Try again in a moment.": "Es konnte nicht geprüft werden, ob Sie noch angemeldet sind. Versuchen Sie es gleich noch einmal.",
+  "Another file is still being saved. Finish that one, then try again.": "Eine andere Datei wird noch gespeichert. Schließen Sie das zuerst ab und versuchen Sie es dann noch einmal.",
+  "Files cannot be shared from this phone.": "Von diesem Telefon können keine Dateien geteilt werden.",
+  "This preview cannot save files. Open the app in its own tab and try again.": "Diese Vorschau kann keine Dateien sichern. Öffnen Sie die App in einem eigenen Tab und versuchen Sie es noch einmal.",
+  "The file could not be saved. Make some space on this device, then try again.": "Die Datei konnte nicht gesichert werden. Schaffen Sie etwas Platz auf diesem Gerät und versuchen Sie es noch einmal.",
+  "A PDF holds up to {most} rows. Use the spreadsheet for a longer list.": "Ein PDF fasst bis zu {most} Zeilen. Nehmen Sie für eine längere Liste die Tabelle.",
+  "The PDF could not be made. Try again, or use the spreadsheet.": "Das PDF konnte nicht erstellt werden. Versuchen Sie es noch einmal oder nehmen Sie die Tabelle.",
+  "This is an Excel or Numbers file. Save or export it as CSV, then choose that file.": "Das ist eine Excel- oder Numbers-Datei. Sichern oder exportieren Sie sie als CSV und wählen Sie dann diese Datei.",
+  "This file is too big. The most is 5 MB.": "Diese Datei ist zu groß. Höchstens 5 MB sind möglich.",
+  "This file has more than {most} rows. Split it into smaller files.": "Diese Datei hat mehr als {most} Zeilen. Teilen Sie sie in kleinere Dateien auf.",
+  "This file has too many columns. Keep only the ones you need, then choose it again.": "Diese Datei hat zu viele Spalten. Behalten Sie nur die nötigen und wählen Sie sie noch einmal.",
+  "There are no rows under the headings.": "Unter den Überschriften stehen keine Zeilen.",
+  "This file could not be read. Choose a CSV file.": "Diese Datei konnte nicht gelesen werden. Wählen Sie eine CSV-Datei.",
+  "It has more values than headings": "Sie hat mehr Werte als Überschriften",
+  "{column} is empty": "{column} ist leer",
+  "{column} is not a number": "{column} ist keine Zahl",
+  "{column} is not a date": "{column} ist kein Datum",
+  "Add from a spreadsheet": "Aus einer Tabelle hinzufügen",
+  "{n} rows added.": {
+    "one": "{n} Zeile hinzugefügt.",
+    "other": "{n} Zeilen hinzugefügt."
+  },
+  "The file could not be opened. Try again.": "Die Datei konnte nicht geöffnet werden. Versuchen Sie es noch einmal.",
+  "Takes a CSV file. Excel, Numbers and Google Sheets can save one.": "Nimmt eine CSV-Datei. Excel, Numbers und Google Tabellen können sie sichern.",
+  "That did not work. Check what was added, then try again.": "Das hat nicht geklappt. Sehen Sie nach, was hinzugefügt wurde, und versuchen Sie es noch einmal.",
+  "{n} rows ready to add": {
+    "one": "{n} Zeile kann hinzugefügt werden",
+    "other": "{n} Zeilen können hinzugefügt werden"
+  },
+  "{n} rows cannot be added": {
+    "one": "{n} Zeile kann nicht hinzugefügt werden",
+    "other": "{n} Zeilen können nicht hinzugefügt werden"
+  },
+  "Choose which column of the file is {column}.": "Wählen Sie, welche Spalte der Datei {column} ist.",
+  "More than one column could be {column}. Check that the right one is chosen.": "Mehrere Spalten könnten {column} sein. Prüfen Sie, ob die richtige gewählt ist.",
+  "Row {row}: {why}": "Zeile {row}: {why}",
+  "{n} more rows with problems": {
+    "one": "{n} weitere Zeile mit einem Problem",
+    "other": "{n} weitere Zeilen mit Problemen"
+  },
+  "And {n} more rows": {
+    "one": "Und {n} weitere Zeile",
+    "other": "Und {n} weitere Zeilen"
+  },
+  "Add {n} rows": {
+    "one": "{n} Zeile hinzufügen",
+    "other": "{n} Zeilen hinzufügen"
+  }
+}

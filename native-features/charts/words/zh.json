@@ -1,0 +1,19 @@
+{
+  "Nothing to show yet": "暂无内容可显示",
+  "Nothing recorded": "无记录",
+  "Week of {date}": "{date}当周",
+  "Value {n}": "数值 {n}",
+  "Total": "合计",
+  "Total: {amount}": "合计:{amount}",
+  "Other": "其他",
+  "Target {amount}": "目标 {amount}",
+  "{value} of {target}": "已达 {value},目标 {target}",
+  "Days: {n}": "天数:{n}",
+  "Done": "已完成",
+  "Not done": "未完成",
+  "Chart": "图表",
+  "Previous month": "上个月",
+  "Next month": "下个月",
+  "Use the arrow keys to read the values": "用方向键可逐个读取数值",
+  "{title}. Lowest {low}, highest {high}.": "{title}。最低 {low},最高 {high}。"
+}

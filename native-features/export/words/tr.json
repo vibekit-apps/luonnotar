@@ -1,0 +1,62 @@
+{
+  "Save or share": "Kaydet veya paylaş",
+  "Spreadsheet": "Tablo",
+  "PDF": "PDF",
+  "Close": "Kapat",
+  "Cancel": "Vazgeç",
+  "Choose": "Seç",
+  "Leave out": "Kullanma",
+  "Left out": "Kullanılmıyor",
+  "Columns in the file": "Dosyadaki sütunlar",
+  "Downloading {name}": "{name} indiriliyor",
+  "There is nothing to export yet.": "Henüz dışa aktarılacak bir şey yok.",
+  "Sharing could not be opened. Try again.": "Paylaşım açılamadı. Tekrar deneyin.",
+  "It could not be checked that you are still signed in. Try again in a moment.": "Oturumunuzun hâlâ açık olduğu doğrulanamadı. Birazdan tekrar deneyin.",
+  "Another file is still being saved. Finish that one, then try again.": "Başka bir dosya hâlâ kaydediliyor. Önce onu bitirin, sonra tekrar deneyin.",
+  "Files cannot be shared from this phone.": "Bu telefondan dosya paylaşılamıyor.",
+  "This preview cannot save files. Open the app in its own tab and try again.": "Bu önizleme dosya kaydedemiyor. Uygulamayı kendi sekmesinde açıp tekrar deneyin.",
+  "The file could not be saved. Make some space on this device, then try again.": "Dosya kaydedilemedi. Bu cihazda biraz yer açıp tekrar deneyin.",
+  "A PDF holds up to {most} rows. Use the spreadsheet for a longer list.": "Bir PDF en fazla {most} satır alır. Daha uzun liste için tabloyu kullanın.",
+  "The PDF could not be made. Try again, or use the spreadsheet.": "PDF oluşturulamadı. Tekrar deneyin veya tabloyu kullanın.",
+  "This is an Excel or Numbers file. Save or export it as CSV, then choose that file.": "Bu bir Excel veya Numbers dosyası. CSV olarak kaydedin veya dışa aktarın, sonra o dosyayı seçin.",
+  "This file is too big. The most is 5 MB.": "Bu dosya çok büyük. En fazla 5 MB olabilir.",
+  "This file has more than {most} rows. Split it into smaller files.": "Bu dosyada {most} satırdan fazlası var. Daha küçük dosyalara bölün.",
+  "This file has too many columns. Keep only the ones you need, then choose it again.": "Bu dosyada çok fazla sütun var. Yalnızca gerekenleri bırakıp yeniden seçin.",
+  "There are no rows under the headings.": "Başlıkların altında satır yok.",
+  "This file could not be read. Choose a CSV file.": "Bu dosya okunamadı. Bir CSV dosyası seçin.",
+  "It has more values than headings": "Başlıklardan daha fazla değer var",
+  "{column} is empty": "{column} boş",
+  "{column} is not a number": "{column} bir sayı değil",
+  "{column} is not a date": "{column} bir tarih değil",
+  "Add from a spreadsheet": "Tablodan ekle",
+  "{n} rows added.": {
+    "one": "{n} satır eklendi.",
+    "other": "{n} satır eklendi."
+  },
+  "The file could not be opened. Try again.": "Dosya açılamadı. Tekrar deneyin.",
+  "Takes a CSV file. Excel, Numbers and Google Sheets can save one.": "CSV dosyası alır. Excel, Numbers ve Google E-Tablolar bu dosyayı kaydedebilir.",
+  "That did not work. Check what was added, then try again.": "İşe yaramadı. Neyin eklendiğine bakıp tekrar deneyin.",
+  "{n} rows ready to add": {
+    "one": "{n} satır eklenmeye hazır",
+    "other": "{n} satır eklenmeye hazır"
+  },
+  "{n} rows cannot be added": {
+    "one": "{n} satır eklenemiyor",
+    "other": "{n} satır eklenemiyor"
+  },
+  "Choose which column of the file is {column}.": "Dosyadaki hangi sütunun {column} olduğunu seçin.",
+  "More than one column could be {column}. Check that the right one is chosen.": "Birden fazla sütun {column} olabilir. Doğru olanın seçildiğini kontrol edin.",
+  "Row {row}: {why}": "Satır {row}: {why}",
+  "{n} more rows with problems": {
+    "one": "Sorunlu {n} satır daha",
+    "other": "Sorunlu {n} satır daha"
+  },
+  "And {n} more rows": {
+    "one": "Ve {n} satır daha",
+    "other": "Ve {n} satır daha"
+  },
+  "Add {n} rows": {
+    "one": "{n} satır ekle",
+    "other": "{n} satır ekle"
+  }
+}

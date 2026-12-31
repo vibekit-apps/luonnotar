@@ -1,0 +1,19 @@
+{
+  "Nothing to show yet": "Пока нечего показать",
+  "Nothing recorded": "Нет записей",
+  "Week of {date}": "Неделя с {date}",
+  "Value {n}": "Значение {n}",
+  "Total": "Всего",
+  "Total: {amount}": "Всего: {amount}",
+  "Other": "Другое",
+  "Target {amount}": "Цель {amount}",
+  "{value} of {target}": "{value} из {target}",
+  "Days: {n}": "Дней: {n}",
+  "Done": "Сделано",
+  "Not done": "Не сделано",
+  "Chart": "Диаграмма",
+  "Previous month": "Предыдущий месяц",
+  "Next month": "Следующий месяц",
+  "Use the arrow keys to read the values": "Значения можно читать клавишами со стрелками",
+  "{title}. Lowest {low}, highest {high}.": "{title}. Минимум {low}, максимум {high}."
+}

@@ -1,0 +1,56 @@
+{
+  "Save or share": "保存或分享",
+  "Spreadsheet": "表格",
+  "PDF": "PDF",
+  "Close": "关闭",
+  "Cancel": "取消",
+  "Choose": "选择",
+  "Leave out": "不使用",
+  "Left out": "未使用",
+  "Columns in the file": "文件中的列",
+  "Downloading {name}": "正在下载 {name}",
+  "There is nothing to export yet.": "还没有可导出的内容。",
+  "Sharing could not be opened. Try again.": "无法打开分享。请重试。",
+  "It could not be checked that you are still signed in. Try again in a moment.": "无法确认是否仍处于登录状态。请稍后重试。",
+  "Another file is still being saved. Finish that one, then try again.": "另一个文件仍在保存。请先完成它，然后重试。",
+  "Files cannot be shared from this phone.": "这部手机无法分享文件。",
+  "This preview cannot save files. Open the app in its own tab and try again.": "此预览无法保存文件。请在单独的标签页中打开应用后重试。",
+  "The file could not be saved. Make some space on this device, then try again.": "文件无法保存。请先在此设备上腾出空间，然后重试。",
+  "A PDF holds up to {most} rows. Use the spreadsheet for a longer list.": "一个 PDF 最多容纳 {most} 行。更长的列表请使用表格。",
+  "The PDF could not be made. Try again, or use the spreadsheet.": "无法生成 PDF。请重试，或使用表格。",
+  "This is an Excel or Numbers file. Save or export it as CSV, then choose that file.": "这是 Excel 或 Numbers 文件。请先保存或导出为 CSV，再选择该文件。",
+  "This file is too big. The most is 5 MB.": "文件太大。最大为 5 MB。",
+  "This file has more than {most} rows. Split it into smaller files.": "此文件超过 {most} 行。请拆分成较小的文件。",
+  "This file has too many columns. Keep only the ones you need, then choose it again.": "此文件的列太多。请只保留需要的列，然后重新选择。",
+  "There are no rows under the headings.": "标题下面没有任何行。",
+  "This file could not be read. Choose a CSV file.": "无法读取此文件。请选择 CSV 文件。",
+  "It has more values than headings": "值的数量多于标题",
+  "{column} is empty": "{column}为空",
+  "{column} is not a number": "{column}不是数字",
+  "{column} is not a date": "{column}不是日期",
+  "Add from a spreadsheet": "从表格添加",
+  "{n} rows added.": {
+    "other": "已添加 {n} 行。"
+  },
+  "The file could not be opened. Try again.": "无法打开文件。请重试。",
+  "Takes a CSV file. Excel, Numbers and Google Sheets can save one.": "支持 CSV 文件。Excel、Numbers 和 Google 表格都可以保存这种文件。",
+  "That did not work. Check what was added, then try again.": "没有成功。请先查看已添加的内容，然后重试。",
+  "{n} rows ready to add": {
+    "other": "{n} 行可以添加"
+  },
+  "{n} rows cannot be added": {
+    "other": "{n} 行无法添加"
+  },
+  "Choose which column of the file is {column}.": "请选择文件中哪一列是{column}。",
+  "More than one column could be {column}. Check that the right one is chosen.": "可能有多列是{column}。请确认选择的是正确的一列。",
+  "Row {row}: {why}": "第 {row} 行：{why}",
+  "{n} more rows with problems": {
+    "other": "还有 {n} 行有问题"
+  },
+  "And {n} more rows": {
+    "other": "还有 {n} 行"
+  },
+  "Add {n} rows": {
+    "other": "添加 {n} 行"
+  }
+}

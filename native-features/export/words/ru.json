@@ -1,0 +1,74 @@
+{
+  "Save or share": "Сохранить или отправить",
+  "Spreadsheet": "Таблица",
+  "PDF": "PDF",
+  "Close": "Закрыть",
+  "Cancel": "Отмена",
+  "Choose": "Выбрать",
+  "Leave out": "Не использовать",
+  "Left out": "Не используется",
+  "Columns in the file": "Столбцы в файле",
+  "Downloading {name}": "Скачивается {name}",
+  "There is nothing to export yet.": "Пока нечего сохранять.",
+  "Sharing could not be opened. Try again.": "Не удалось открыть окно отправки. Попробуйте ещё раз.",
+  "It could not be checked that you are still signed in. Try again in a moment.": "Не удалось проверить, что вход в аккаунт ещё действует. Попробуйте ещё раз чуть позже.",
+  "Another file is still being saved. Finish that one, then try again.": "Другой файл ещё сохраняется. Закончите с ним и попробуйте ещё раз.",
+  "Files cannot be shared from this phone.": "С этого телефона нельзя отправлять файлы.",
+  "This preview cannot save files. Open the app in its own tab and try again.": "В этом просмотре нельзя сохранять файлы. Откройте приложение в отдельной вкладке и попробуйте ещё раз.",
+  "The file could not be saved. Make some space on this device, then try again.": "Не удалось сохранить файл. Освободите место на устройстве и попробуйте ещё раз.",
+  "A PDF holds up to {most} rows. Use the spreadsheet for a longer list.": "В PDF помещается не больше {most} строк. Для длинного списка выберите таблицу.",
+  "The PDF could not be made. Try again, or use the spreadsheet.": "Не удалось создать PDF. Попробуйте ещё раз или выберите таблицу.",
+  "This is an Excel or Numbers file. Save or export it as CSV, then choose that file.": "Это файл Excel или Numbers. Сохраните его в формате CSV и выберите новый файл.",
+  "This file is too big. The most is 5 MB.": "Файл слишком большой. Не больше 5 МБ.",
+  "This file has more than {most} rows. Split it into smaller files.": "В файле больше {most} строк. Разделите его на файлы поменьше.",
+  "This file has too many columns. Keep only the ones you need, then choose it again.": "В файле слишком много столбцов. Оставьте только нужные и выберите файл ещё раз.",
+  "There are no rows under the headings.": "Под заголовками нет ни одной строки.",
+  "This file could not be read. Choose a CSV file.": "Не удалось прочитать файл. Выберите файл CSV.",
+  "It has more values than headings": "В ней больше значений, чем заголовков",
+  "{column} is empty": "Не заполнено: {column}",
+  "{column} is not a number": "{column}: это не число",
+  "{column} is not a date": "{column}: это не дата",
+  "Add from a spreadsheet": "Добавить из таблицы",
+  "{n} rows added.": {
+    "one": "Добавлена {n} строка.",
+    "few": "Добавлено {n} строки.",
+    "many": "Добавлено {n} строк.",
+    "other": "Добавлено {n} строки."
+  },
+  "The file could not be opened. Try again.": "Не удалось открыть файл. Попробуйте ещё раз.",
+  "Takes a CSV file. Excel, Numbers and Google Sheets can save one.": "Нужен файл CSV. Его можно сохранить в Excel, Numbers и Google Таблицах.",
+  "That did not work. Check what was added, then try again.": "Не получилось. Проверьте, что добавилось, и попробуйте ещё раз.",
+  "{n} rows ready to add": {
+    "one": "Можно добавить {n} строку",
+    "few": "Можно добавить {n} строки",
+    "many": "Можно добавить {n} строк",
+    "other": "Можно добавить {n} строки"
+  },
+  "{n} rows cannot be added": {
+    "one": "Нельзя добавить {n} строку",
+    "few": "Нельзя добавить {n} строки",
+    "many": "Нельзя добавить {n} строк",
+    "other": "Нельзя добавить {n} строки"
+  },
+  "Choose which column of the file is {column}.": "Выберите, какой столбец файла соответствует: {column}.",
+  "More than one column could be {column}. Check that the right one is chosen.": "Подходит несколько столбцов: {column}. Проверьте, что выбран нужный.",
+  "Row {row}: {why}": "Строка {row}: {why}",
+  "{n} more rows with problems": {
+    "one": "Ещё {n} строка с ошибкой",
+    "few": "Ещё {n} строки с ошибками",
+    "many": "Ещё {n} строк с ошибками",
+    "other": "Ещё {n} строки с ошибками"
+  },
+  "And {n} more rows": {
+    "one": "И ещё {n} строка",
+    "few": "И ещё {n} строки",
+    "many": "И ещё {n} строк",
+    "other": "И ещё {n} строки"
+  },
+  "Add {n} rows": {
+    "one": "Добавить {n} строку",
+    "few": "Добавить {n} строки",
+    "many": "Добавить {n} строк",
+    "other": "Добавить {n} строки"
+  }
+}

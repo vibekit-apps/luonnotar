@@ -1,0 +1,19 @@
+{
+  "Nothing to show yet": "Henüz gösterilecek bir şey yok",
+  "Nothing recorded": "Kayıt yok",
+  "Week of {date}": "{date} haftası",
+  "Value {n}": "Değer {n}",
+  "Total": "Toplam",
+  "Total: {amount}": "Toplam: {amount}",
+  "Other": "Diğer",
+  "Target {amount}": "Hedef {amount}",
+  "{value} of {target}": "{value} / {target}",
+  "Days: {n}": "Gün sayısı: {n}",
+  "Done": "Yapıldı",
+  "Not done": "Yapılmadı",
+  "Chart": "Grafik",
+  "Previous month": "Önceki ay",
+  "Next month": "Sonraki ay",
+  "Use the arrow keys to read the values": "Değerleri okumak için ok tuşlarını kullanın",
+  "{title}. Lowest {low}, highest {high}.": "{title}. En düşük {low}, en yüksek {high}."
+}
